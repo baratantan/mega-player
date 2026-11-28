@@ -3,7 +3,7 @@ name: Build Android App
 on:
   push:
     branches:
-      - main # أو اسم الفرع الرئيسي لديك (مثال: master)
+      - main
   pull_request:
     branches:
       - main
@@ -18,12 +18,11 @@ jobs:
       - name: Checkout Source Code
         uses: actions/checkout@v4
 
-      # 2. Set up Node.js
+      # 2. Set up Node.js (تم حذف cache)
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20' # يمكنك تغيير الإصدار حسب مشروعك
-          cache: 'npm'
+          node-version: '20'
 
       # 3. Set up JDK 17
       - name: Set up JDK 17
@@ -40,7 +39,7 @@ jobs:
       - name: Build Web Assets (Vite)
         run: npm run build
 
-      # 6. Sync Capacitor (الحل المشكلة هنا بإضافة منصة أندرويد أولاً)
+      # 6. Sync Capacitor
       - name: Sync Capacitor
         run: |
           npx cap add android
@@ -50,6 +49,7 @@ jobs:
       - name: Build APK with Gradle
         run: |
           cd android
+          chmod +x gradlew
           ./gradlew assembleDebug
 
       # 8. Upload APK Artifact
